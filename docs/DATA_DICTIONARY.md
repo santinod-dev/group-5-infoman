@@ -18,7 +18,7 @@ Confirm this document against the final SQL schema before submission.
 | contact_number | VARCHAR(20) | NOT NULL | Supplier contact number |
 | (supplier_name, contact_number) | — | UNIQUE composite | Prevents an identical supplier/contact pair |
 
-## INVENTORY
+## invventory
 
 | Field | Type | Constraints | Description |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Confirm this document against the final SQL schema before submission.
 | Field | Type | Constraints | Description |
 |---|---|---|---|
 | sale_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique sales-line identifier |
-| medicine_id | INT UNSIGNED | FK, NOT NULL | References medicines |
+| inv_id | INT UNSIGNED | FK, NOT NULL | References medicines |
 | quantity_sold | INT | NOT NULL, CHECK > 0 | Units sold |
 | unit_price_at_sale | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Unit price snapshot at sale time |
 | sale_date | DATETIME | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Date and time recorded |
