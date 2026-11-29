@@ -18,7 +18,7 @@ Confirm this document against the final SQL schema before submission.
 | contact_number | VARCHAR(20) | NOT NULL | Supplier contact number |
 | (supplier_name, contact_number) | — | UNIQUE composite | Prevents an identical supplier/contact pair |
 
-## invventory
+## inventory
 
 | Field | Type | Constraints | Description |
 |---|---|---|---|
