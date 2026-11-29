@@ -4,12 +4,12 @@ A minimal pharmacy inventory and sales management system built with PHP, HTML, C
 
 ## Team modules
 
-| Member | Module | Main file |
-|---|---|---|
-| 1 | Database foundation + Categories | `pages/categories.php` |
-| 2 | Medicines / inventory | `pages/medicines.php` |
-| 3 | Suppliers | `pages/suppliers.php` |
-| 4 | Sales + documentation coordination | `pages/sales.php` |
+| Member | Module                             | Main file              |
+| ------ | ---------------------------------- | ---------------------- |
+| 1      | Database foundation + Categories   | `pages/categories.php` |
+| 2      | Medicines / inventory              | `pages/medicines.php`  |
+| 3      | Suppliers                          | `pages/suppliers.php`  |
+| 4      | Sales + documentation coordination | `pages/sales.php`      |
 
 Each member should also create or maintain the relevant handler in `actions/`.
 
@@ -35,6 +35,7 @@ Replace the placeholder with the URL of your group's GitHub repository.
 ## 2. Start XAMPP
 
 In XAMPP Control Panel, start:
+
 - Apache
 - MySQL
 
@@ -80,7 +81,7 @@ Open `config/database.php` and adjust the host, port, database name, username, a
 Visit:
 
 ```text
-http://localhost/Pharmacy-Management-System/
+http://localhost/infoman/
 ```
 
 The starter dashboard checks the database connection and displays basic table counts.
@@ -88,7 +89,7 @@ The starter dashboard checks the database connection and displays basic table co
 ## Project structure
 
 ```text
-Pharmacy-Management-System/
+infoman/
 ├── actions/              # POST handlers for CRUD operations
 ├── assets/
 │   ├── css/style.css     # Shared styling
@@ -121,14 +122,11 @@ Pharmacy-Management-System/
 
 ## Team rules
 
-1. Do not rename database tables or columns without discussing it with the group.
-2. Do not commit `config/database.php`, passwords, or other secrets.
-3. Use PDO prepared statements for all user-provided values in SQL queries.
-4. Use POST for create, update, and delete operations. Do not delete records through a GET link.
-5. Escape output with `htmlspecialchars()` before displaying user/database content.
-6. Keep each member's work in their assigned page and action files.
-7. Test against the shared schema before opening a pull request.
-8. Do not use real patient or customer information. Use fictional demo data.
+Do not commit `config/database.php`, passwords, or other secrets.
+Use PDO prepared statements for all user-provided values in SQL queries.
+Use POST for create, update, and delete operations. Do not delete records through a GET link.
+Escape output with `htmlspecialchars()` before displaying user/database content.
+Test against the shared schema before opening a pull request.
 
 ## Git workflow
 
@@ -141,7 +139,7 @@ git switch -c feature/suppliers
 git switch -c feature/sales
 ```
 
-Each member should commit their work:
+u guys should commit ur work:
 
 ```bash
 git add .
@@ -149,10 +147,4 @@ git commit -m "Add medicines listing and CRUD"
 git push -u origin feature/medicines
 ```
 
-Then open a Pull Request on GitHub. The project lead reviews and merges it into `main`.
-
-Do not have everyone push directly to `main`.
-
-## Important scope note
-
-This is a classroom demonstration project, not production pharmacy software. It does not implement prescription handling, patient records, regulatory compliance, authentication, or real payment processing.
+dont push code to main just make pr.
