@@ -1,0 +1,42 @@
+# Initial Data Dictionary
+
+Confirm this document against the final SQL schema before submission.
+
+## categories
+
+| Field | Type | Constraints | Description |
+|---|---|---|---|
+| category_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique category identifier |
+| category_name | VARCHAR(50) | NOT NULL, UNIQUE | Category label |
+
+## suppliers
+
+| Field | Type | Constraints | Description |
+|---|---|---|---|
+| supplier_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique supplier identifier |
+| supplier_name | VARCHAR(100) | NOT NULL | Supplier name |
+| contact_number | VARCHAR(20) | NOT NULL | Supplier contact number |
+| (supplier_name, contact_number) | — | UNIQUE composite | Prevents an identical supplier/contact pair |
+
+## medicines
+
+| Field | Type | Constraints | Description |
+|---|---|---|---|
+| medicine_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique medicine identifier |
+| medicine_name | VARCHAR(100) | NOT NULL | Medicine name |
+| category_id | INT UNSIGNED | FK, NOT NULL | References categories |
+| supplier_id | INT UNSIGNED | FK, NOT NULL | References suppliers |
+| batch_number | VARCHAR(20) | UNIQUE, NOT NULL, CHECK | Unique batch in AA-9999 format |
+| expiry_date | DATE | NOT NULL | Expiration date |
+| unit_price | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Current unit price |
+| stock_quantity | INT | NOT NULL, CHECK >= 0 | Available stock |
+
+## sales
+
+| Field | Type | Constraints | Description |
+|---|---|---|---|
+| sale_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique sales-line identifier |
+| medicine_id | INT UNSIGNED | FK, NOT NULL | References medicines |
+| quantity_sold | INT | NOT NULL, CHECK > 0 | Units sold |
+| unit_price_at_sale | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Unit price snapshot at sale time |
+| sale_date | DATETIME | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Date and time recorded |

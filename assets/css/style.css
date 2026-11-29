@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222831;
+    background: #f5f6f7;
+}
+body { margin: 0; min-height: 100vh; }
+.topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding: 18px max(24px, calc((100% - 1120px) / 2));
+    background: #fff; border-bottom: 1px solid #e4e7ea;
+}
+.brand { color: #20252b; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { color: #5f6872; text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 14px; }
+nav a:hover, nav a.active { color: #172554; background: #eef2ff; }
+.container { width: min(1120px, calc(100% - 40px)); margin: 42px auto; }
+.page-heading { margin-bottom: 24px; }
+.eyebrow { color: #77818b; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
+h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 36px); letter-spacing: -.04em; }
+h2 { margin: 0 0 18px; font-size: 19px; }
+.muted { color: #707a84; line-height: 1.5; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat-card, .panel { background: #fff; border: 1px solid #e2e5e8; border-radius: 9px; padding: 20px; }
+.stat-card p { margin: 0 0 10px; font-size: 13px; }
+.stat-card strong { font-size: 30px; }
+.panel { margin-bottom: 20px; }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 10px; border-bottom: 1px solid #edf0f2; text-align: left; white-space: nowrap; }
+th { color: #68727d; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.notice { padding: 12px 14px; border-radius: 7px; margin-bottom: 18px; }
+.notice-warning { background: #fff5df; color: #76500a; }
+.footer { padding: 18px 20px; text-align: center; color: #89919a; font-size: 12px; }
+@media (max-width: 760px) {
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
