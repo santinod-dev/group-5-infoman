@@ -18,18 +18,19 @@ Confirm this document against the final SQL schema before submission.
 | contact_number | VARCHAR(20) | NOT NULL | Supplier contact number |
 | (supplier_name, contact_number) | — | UNIQUE composite | Prevents an identical supplier/contact pair |
 
-## medicines
+## INVENTORY
 
 | Field | Type | Constraints | Description |
 |---|---|---|---|
-| medicine_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique medicine identifier |
-| medicine_name | VARCHAR(100) | NOT NULL | Medicine name |
-| category_id | INT UNSIGNED | FK, NOT NULL | References categories |
-| supplier_id | INT UNSIGNED | FK, NOT NULL | References suppliers |
-| batch_number | VARCHAR(20) | UNIQUE, NOT NULL, CHECK | Unique batch in AA-9999 format |
-| expiry_date | DATE | NOT NULL | Expiration date |
-| unit_price | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Current unit price |
-| stock_quantity | INT | NOT NULL, CHECK >= 0 | Available stock |
+| INV_CODE| INT UNSIGNED | PK, AUTO_INCREMENT | Unique medicine identifier |
+| INV_PRODNAME| VARCHAR(100) | NOT NULL | Medicine name |
+| INV_DOSAGE | VARCHAR(20) | NOT NULL | Dosage of medication
+| INV_TAG| VARCHAR(20) | UNIQUE, NOT NULL, CHECK | Unique batch in AA-9999 format |
+| INV_EXP | DATE | NOT NULL | Expiration date |
+| INV_UNPRICE | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Current unit price |
+| INV_QTY | INT | NOT NULL, CHECK >= 0 | Available stock |
+| CAT_ID | INT UNSIGNED | FK, NOT NULL | References categories |
+| SUPPL_ID | INT UNSIGNED | FK, NOT NULL | References suppliers |
 
 ## sales
 
