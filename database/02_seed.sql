@@ -11,8 +11,8 @@ INSERT IGNORE INTO suppliers (supplier_id, supplier_name, contact_number) VALUES
 (2, 'HealthBridge Distribution', '09170000002'),
 (3, 'WellSpring Pharma Trading', '09170000003');
 
-INSERT IGNORE INTO medicines
-(medicine_id, medicine_name, category_id, supplier_id, batch_number, expiry_date, unit_price, stock_quantity)
+INSERT IGNORE INTO inventory
+(inv_id, inv_prodname, category_id, supplier_id, inv_tag, inv_exp, inv_unprice, inv_qty)
 VALUES
 (1, 'Paracetamol 500mg', 1, 1, 'PA-1234', '2027-05-01', 5.00, 100),
 (2, 'Ibuprofen 200mg', 1, 2, 'IB-2345', '2027-08-15', 7.50, 60),
