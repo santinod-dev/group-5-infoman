@@ -1,16 +1,8 @@
 # Gamotika Admin Panel
 
-Gamotika is the fictional pharmacy brand created by Group 5 for this project. This PHP and MariaDB application manages pharmacy categories, suppliers, inventory, and sales.
-
-## Requirements
-
-- XAMPP with Apache and MySQL (MariaDB) installed
-- PHP's `pdo_mysql` extension enabled
-- Git, if you are working from the shared repository
-
 ## Run locally with XAMPP
 
-These instructions match this checkout at `C:\xampp\htdocs\group6-infoman\infoman`. The XAMPP MariaDB service in this setup listens on port `3307`.
+These instructions match this checkout at `C:\xampp\htdocs\infoman`. The XAMPP MariaDB service in this setup listens on port `3307`.
 
 ### 1. Start Apache and MySQL
 
@@ -34,8 +26,8 @@ At the `mysql>` prompt, run:
 
 ```sql
 DROP DATABASE IF EXISTS pharmacy_db;
-SOURCE C:/xampp/htdocs/group6-infoman/infoman/database/01_schema.sql;
-SOURCE C:/xampp/htdocs/group6-infoman/infoman/database/02_seed.sql;
+SOURCE C:/xampp/htdocs/infoman/database/01_schema.sql;
+SOURCE C:/xampp/htdocs/infoman/database/02_seed.sql;
 ```
 
 **Warning:** `DROP DATABASE` permanently deletes all data currently in `pharmacy_db`. Run it for a fresh setup or intentional reset only. The schema creates the database and tables; the seed adds the starter categories, suppliers, and inventory. To preserve existing data, do not run the drop command.
@@ -106,19 +98,6 @@ infoman/
 | Suppliers               | `pages/suppliers.php`  |
 | Sales                   | `pages/sales.php`      |
 
-## Contribution guidelines
-
-- Keep local credentials out of commits; never commit `config/database.php`, passwords, or other secrets.
-- Use PDO prepared statements for SQL queries that include user-provided values.
-- Use POST requests for create, update, and delete operations.
-- Escape database and user content before rendering it in HTML.
-- Test changes against the project schema before opening a pull request.
-- Work on a feature branch, push it to the shared repository, and open a pull request instead of pushing directly to `main`.
-
-Example:
-
-```bash
-git switch -c feature/medicines
 git add .
 git commit -m "Update medicines module"
 git push -u origin feature/medicines
