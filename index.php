@@ -7,7 +7,7 @@ $pageTitle = 'Dashboard';
 $currentPage = 'dashboard';
 
 $counts = [];
-foreach (['medicines', 'categories', 'suppliers', 'sales'] as $table) {
+foreach (['inventory', 'categories', 'suppliers', 'sales'] as $table) {
     // Table names are from this fixed allowlist, not user input.
     $counts[$table] = (int) $pdo->query("SELECT COUNT(*) FROM `$table`")->fetchColumn();
 }
