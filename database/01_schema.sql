@@ -55,3 +55,7 @@ CREATE TABLE IF NOT EXISTS sales (
         REFERENCES medicines(medicine_id)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+ALTER TABLE inventory MODIFY COLUMN inv_id CHAR(5) NOT NULL;
+UPDATE inventory SET inv_id = LPAD(inv_id, 5, '0');
+ALTER TABLE inventory ADD CONSTRAINT chk_inv_id CHECK (inv_id REGEXP '^[0-9]{5}$');
