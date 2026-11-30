@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS inventory (
     supplier_id INT UNSIGNED NOT NULL,
     CONSTRAINT chk_inv_price CHECK (inv_unprice >= 0),
     CONSTRAINT chk_inv_qty CHECK (inv_qty >=0),
-    CONSTRAINT chk_inv_exp CHECK (inv_exp BETWEEN 2026-12-1 AND 2031-12-31)
+    CONSTRAINT chk_inv_exp CHECK (inv_exp BETWEEN '2026-12-1' AND '2031-12-31'),
     CONSTRAINT chk_inv_tag_format CHECK (inv_tag REGEXP '^[A-Z]{2}-[0-9]{4}$'),
     CONSTRAINT fk_inv_category FOREIGN KEY (category_id)
         REFERENCES categories(category_id)
