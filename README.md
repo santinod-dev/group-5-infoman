@@ -1,102 +1,74 @@
 # Pharmacy Management System
 
-A minimal pharmacy inventory and sales management system built with PHP, HTML, CSS, and MySQL/MariaDB. Intended for local development using XAMPP.
-
-## Team modules
-
-| Member | Module                             | Main file              |
-| ------ | ---------------------------------- | ---------------------- |
-| 1      | Database foundation + Categories   | `pages/categories.php` |
-| 2      | Medicines / inventory              | `pages/medicines.php`  |
-| 3      | Suppliers                          | `pages/suppliers.php`  |
-| 4      | Sales + documentation coordination | `pages/sales.php`      |
-
-Each member should also create or maintain the relevant handler in `actions/`.
+A PHP and MariaDB pharmacy inventory and sales application for local development with XAMPP.
 
 ## Requirements
 
-- XAMPP with Apache and MySQL enabled
-- PHP with PDO MySQL (`pdo_mysql`) enabled
-- MySQL 8+ or a compatible MariaDB version
-- Git
+- XAMPP with Apache and MySQL (MariaDB) installed
+- PHP's `pdo_mysql` extension enabled
+- Git, if you are working from the shared repository
 
-## 1. Clone the repository
+## Run locally with XAMPP
 
-Open XAMPP's `htdocs` folder in a terminal:
+These instructions match this checkout at `C:\xampp\htdocs\group6-infoman\infoman`. The XAMPP MariaDB service in this setup listens on port `3307`.
 
-```bash
-cd C:/xampp/htdocs
-git clone <YOUR-GITHUB-REPOSITORY-URL> Pharmacy-Management-System
-cd Pharmacy-Management-System
-```
+### 1. Start Apache and MySQL
 
-Replace the placeholder with the URL of your group's GitHub repository.
+Open the XAMPP Control Panel and start **Apache** and **MySQL**. Wait until both services show as running.
 
-## 2. Start XAMPP
+### 2. Create and seed the database
 
-In XAMPP Control Panel, start:
-
-- Apache
-- MySQL
-
-## 3. Create the database
-
-Open XAMPP Shell:
-
-```bash
-mysql -u root
-```
-
-If your MySQL root account has a password:
-
-```bash
-mysql -u root -p
-```
-
-Run the schema and seed scripts from the MySQL prompt:
-
-```sql
-SOURCE C:/xampp/htdocs/Pharmacy-Management-System/database/01_schema.sql;
-SOURCE C:/xampp/htdocs/Pharmacy-Management-System/database/02_seed.sql;
-```
-
-The seed script uses `INSERT IGNORE` for fixed sample IDs. It is safe to rerun for the supplied starter records, but do not use it to reset a database after changing sample data.
-
-## 4. Configure the PHP connection
-
-Copy `config/database.example.php` to `config/database.php`.
-
-Windows Command Prompt:
+Open **Shell** from the XAMPP Control Panel. Connect using XAMPP's bundled MySQL client:
 
 ```cmd
-copy config\database.example.php config\database.php
+C:\xampp\mysql\bin\mysql.exe --protocol=TCP -h 127.0.0.1 -P 3307 -u root
 ```
 
-Open `config/database.php` and adjust the host, port, database name, username, and password to match your local XAMPP installation.
+If the MySQL `root` account has a password, add `-p` and enter it when prompted:
 
-`config/database.php` is ignored by Git so local credentials are not committed.
-
-## 5. Open the application
-
-Visit:
-
-```text
-http://localhost/infoman/
+```cmd
+C:\xampp\mysql\bin\mysql.exe --protocol=TCP -h 127.0.0.1 -P 3307 -u root -p
 ```
 
-The starter dashboard checks the database connection and displays basic table counts.
+At the `mysql>` prompt, run:
 
-## Project structure
+```sql
+DROP DATABASE IF EXISTS pharmacy_db;
+SOURCE C:/xampp/htdocs/group6-infoman/infoman/database/01_schema.sql;
+SOURCE C:/xampp/htdocs/group6-infoman/infoman/database/02_seed.sql;
+```
+
+**Warning:** `DROP DATABASE` permanently deletes all data currently in `pharmacy_db`. Run it for a fresh setup or intentional reset only. The schema creates the database and tables; the seed adds the starter categories, suppliers, and inventory. To preserve existing data, do not run the drop command.
+
+Type `exit` at the MySQL prompt when setup completes.
+
+### 3. Check the PHP database settings
+
+Open [`config/database.php`](config/database.php) and verify the host, port, database name, username, and password. For this XAMPP setup, the defaults are:
+
+| Setting | Value |
+|---|---|
+| Host | `127.0.0.1` |
+| Port | `3307` |
+| Database | `pharmacy_db` |
+| Username | `root` |
+| Password | blank, unless you set one |
+
+If your XAMPP MariaDB uses a different port, use that same port both here and in the `mysql.exe` command above. `config/database.php` is local configuration and is ignored by Git.
+
+### 4. Open the application
+
+Visit [http://localhost/group6-infoman/infoman/](http://localhost/group6-infoman/infoman/). The dashboard should show the database table counts.
+
+## Project layout
 
 ```text
 infoman/
-├── actions/              # POST handlers for CRUD operations
 ├── assets/
-│   ├── css/style.css     # Shared styling
-│   └── js/app.js         # Shared frontend JavaScript
+│   ├── css/style.css
+│   └── js/app.js
 ├── config/
-│   ├── database.example.php
-│   └── database.php      # Local only; ignored by Git
+│   └── database.php          # Local connection settings; ignored by Git
 ├── database/
 │   ├── 01_schema.sql
 │   └── 02_seed.sql
@@ -107,6 +79,7 @@ infoman/
 ├── includes/
 │   ├── bootstrap.php
 │   ├── functions.php
+│   ├── medicines.php         # Medicine form handler
 │   ├── header.php
 │   └── footer.php
 ├── pages/
@@ -120,31 +93,29 @@ infoman/
 └── README.md
 ```
 
-## Team rules
+## Team modules
 
-Do not commit `config/database.php`, passwords, or other secrets.
-Use PDO prepared statements for all user-provided values in SQL queries.
-Use POST for create, update, and delete operations. Do not delete records through a GET link.
-Escape output with `htmlspecialchars()` before displaying user/database content.
-Test against the shared schema before opening a pull request.
+| Module | Main page |
+|---|---|
+| Categories | `pages/categories.php` |
+| Medicines and inventory | `pages/medicines.php` |
+| Suppliers | `pages/suppliers.php` |
+| Sales | `pages/sales.php` |
 
-## Git workflow
+## Contribution guidelines
 
-Create a branch for each module:
+- Keep local credentials out of commits; never commit `config/database.php`, passwords, or other secrets.
+- Use PDO prepared statements for SQL queries that include user-provided values.
+- Use POST requests for create, update, and delete operations.
+- Escape database and user content before rendering it in HTML.
+- Test changes against the project schema before opening a pull request.
+- Work on a feature branch, push it to the shared repository, and open a pull request instead of pushing directly to `main`.
+
+Example:
 
 ```bash
-git switch -c feature/categories
 git switch -c feature/medicines
-git switch -c feature/suppliers
-git switch -c feature/sales
-```
-
-u guys should commit ur work:
-
-```bash
 git add .
-git commit -m "Add medicines listing and CRUD"
+git commit -m "Update medicines module"
 git push -u origin feature/medicines
 ```
-
-dont push code to main just make pr.

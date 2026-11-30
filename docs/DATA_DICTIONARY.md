@@ -22,7 +22,7 @@ Confirm this document against the final SQL schema before submission.
 
 | Field | Type | Constraints | Description |
 |---|---|---|---|
-| inv_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique medicine identifier |
+| inv_id | CHAR(5) | PK, NOT NULL, CHECK: five digits | Unique inventory identifier |
 | inv_prodname | VARCHAR(100) | NOT NULL | Medicine name and dosage |
 | inv_tag| VARCHAR(20) | UNIQUE, NOT NULL, CHECK | Unique batch in AA-9999 format |
 | inv_exp | DATE | NOT NULL | Expiration date |
@@ -36,7 +36,7 @@ Confirm this document against the final SQL schema before submission.
 | Field | Type | Constraints | Description |
 |---|---|---|---|
 | sale_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique sales-line identifier |
-| inv_id | INT UNSIGNED | FK, NOT NULL | References medicines |
+| inv_id | CHAR(5) | FK, NOT NULL | References inventory |
 | quantity_sold | INT | NOT NULL, CHECK > 0 | Units sold |
 | unit_price_at_sale | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Unit price snapshot at sale time |
 | sale_date | DATETIME | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Date and time recorded |

@@ -14,8 +14,8 @@ INSERT IGNORE INTO suppliers (supplier_id, supplier_name, contact_number) VALUES
 INSERT IGNORE INTO inventory
 (inv_id, inv_prodname, category_id, supplier_id, inv_tag, inv_exp, inv_unprice, inv_qty)
 VALUES
-(1, 'Paracetamol 500mg', 1, 1, 'PA-1234', '2027-05-01', 5.00, 100),
-(2, 'Ibuprofen 200mg', 1, 2, 'IB-2345', '2027-08-15', 7.50, 60),
-(3, 'Amoxicillin 500mg', 2, 2, 'AM-3456', '2027-03-20', 12.00, 45),
-(4, 'Cetirizine 10mg', 3, 3, 'CE-4567', '2027-11-30', 8.00, 80),
-(5, 'Vitamin C 500mg', 4, 1, 'VC-5678', '2028-01-10', 4.50, 120);
+('00001', 'Paracetamol 500mg', 1, 1, 'PA-1234', '2027-05-01', 5.00, 100),
+('00002', 'Ibuprofen 200mg', 1, 2, 'IB-2345', '2027-08-15', 7.50, 60),
+('00003', 'Amoxicillin 500mg', 2, 2, 'AM-3456', '2027-03-20', 12.00, 45),
+('00004', 'Cetirizine 10mg', 3, 3, 'CE-4567', '2027-11-30', 8.00, 80),
+('00005', 'Vitamin C 500mg', 4, 1, 'VC-5678', '2028-01-10', 4.50, 120);
