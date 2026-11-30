@@ -4,10 +4,10 @@ require_once __DIR__ . '/../includes/bootstrap.php';
 $pageTitle = 'Sales';
 $currentPage = 'sales';
 $rows = $pdo->query(
-    'SELECT s.sale_id, m.medicine_name, s.quantity_sold,
+    'SELECT s.sale_id, i.inv_prodname AS medicine_name, s.quantity_sold,
             s.unit_price_at_sale, s.sale_date
      FROM sales s
-     JOIN medicines m ON m.medicine_id = s.medicine_id
+     JOIN inventory i ON i.inv_id = s.inv_id
      ORDER BY s.sale_date DESC, s.sale_id DESC'
 )->fetchAll();
 require __DIR__ . '/../includes/header.php';

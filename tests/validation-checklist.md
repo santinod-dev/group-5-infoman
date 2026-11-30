@@ -2,14 +2,14 @@
 
 Run these only against the classroom/demo database. Confirm each behavior on the actual MySQL/MariaDB version installed.
 
-- [ ] Incorrect datatype: attempt to insert nonnumeric text into `stock_quantity`.
-- [ ] Incorrect format: attempt to insert a batch number that does not match `AA-9999`.
+- [ ] Incorrect datatype: attempt to insert nonnumeric text into `inv_qty`.
+- [ ] Incorrect format: attempt to insert an `inv_tag` that does not match `AA-9999`.
 - [ ] Invalid foreign key: use a category_id or supplier_id that does not exist.
 - [ ] Duplicate: insert an existing batch number.
 - [ ] Required field: attempt to insert NULL into a NOT NULL field.
-- [ ] Nonexistent update: update a medicine_id that does not exist and check affected rows.
-- [ ] Nonexistent delete: delete a medicine_id that does not exist and check affected rows.
-- [ ] Negative stock: attempt to set stock_quantity below zero.
+- [ ] Nonexistent update: update an `inv_id` that does not exist and check affected rows.
+- [ ] Nonexistent delete: delete an `inv_id` that does not exist and check affected rows.
+- [ ] Negative stock: attempt to set `inv_qty` below zero.
 - [ ] Insufficient stock: attempt to record a sale quantity greater than current stock.
 
 Notes:

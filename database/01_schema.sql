@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS suppliers (
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS inventory (
-    inv_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    inv_id CHAR(5) NOT NULL PRIMARY KEY,
     inv_prodname VARCHAR(100) NOT NULL,
     inv_tag VARCHAR(20) NOT NULL UNIQUE,
     inv_exp DATE NOT NULL,
@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS inventory (
     supplier_id INT UNSIGNED NOT NULL,
     CONSTRAINT chk_inv_price CHECK (inv_unprice >= 0),
     CONSTRAINT chk_inv_qty CHECK (inv_qty >=0),
+    CONSTRAINT chk_inv_id CHECK (inv_id REGEXP '^[0-9]{5}$'),
     CONSTRAINT chk_inv_exp CHECK (inv_exp BETWEEN '2026-12-01' AND '2031-12-31'),
     CONSTRAINT chk_inv_tag_format CHECK (inv_tag REGEXP '^[A-Z]{2}-[0-9]{4}$'),
     CONSTRAINT fk_inv_category FOREIGN KEY (category_id)
@@ -45,13 +46,13 @@ CREATE TABLE IF NOT EXISTS inventory (
 -- The unit price is stored at the time of sale as a historical snapshot.
 CREATE TABLE IF NOT EXISTS sales (
     sale_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    inv_id INT UNSIGNED NOT NULL,
+    inv_id CHAR(5) NOT NULL,
     quantity_sold INT NOT NULL,
     unit_price_at_sale DECIMAL(10,2) NOT NULL,
     sale_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_sales_quantity CHECK (quantity_sold > 0),
     CONSTRAINT chk_sales_price CHECK (unit_price_at_sale >= 0),
-    CONSTRAINT fk_sales_medicine FOREIGN KEY (inv_id)
-    REFERENCES inventory(inv_id)
+    CONSTRAINT fk_sales_inventory FOREIGN KEY (inv_id)
+        REFERENCES inventory(inv_id)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
