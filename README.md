@@ -1,6 +1,6 @@
-# Pharmacy Management System
+# Gamotika Admin Panel
 
-A PHP and MariaDB pharmacy inventory and sales application for local development with XAMPP.
+Gamotika is the fictional pharmacy brand created by Group 6 for this project. This PHP and MariaDB application manages pharmacy categories, suppliers, inventory, and sales.
 
 ## Requirements
 
@@ -46,12 +46,12 @@ Type `exit` at the MySQL prompt when setup completes.
 
 Open [`config/database.php`](config/database.php) and verify the host, port, database name, username, and password. For this XAMPP setup, the defaults are:
 
-| Setting | Value |
-|---|---|
-| Host | `127.0.0.1` |
-| Port | `3307` |
-| Database | `pharmacy_db` |
-| Username | `root` |
+| Setting  | Value                     |
+| -------- | ------------------------- |
+| Host     | `127.0.0.1`               |
+| Port     | `3307`                    |
+| Database | `pharmacy_db`             |
+| Username | `root`                    |
 | Password | blank, unless you set one |
 
 If your XAMPP MariaDB uses a different port, use that same port both here and in the `mysql.exe` command above. `config/database.php` is local configuration and is ignored by Git.
@@ -79,9 +79,13 @@ infoman/
 ├── includes/
 │   ├── bootstrap.php
 │   ├── functions.php
+│   ├── categories.php        # Category form handler
 │   ├── medicines.php         # Medicine form handler
+│   ├── sales.php             # Sales form handler
 │   ├── header.php
 │   └── footer.php
+├── actions/
+│   └── suppliers.php         # Supplier form handler
 ├── pages/
 │   ├── categories.php
 │   ├── medicines.php
@@ -95,12 +99,12 @@ infoman/
 
 ## Team modules
 
-| Module | Main page |
-|---|---|
-| Categories | `pages/categories.php` |
-| Medicines and inventory | `pages/medicines.php` |
-| Suppliers | `pages/suppliers.php` |
-| Sales | `pages/sales.php` |
+| Module                  | Main page              |
+| ----------------------- | ---------------------- |
+| Categories              | `pages/categories.php` |
+| Medicines and inventory | `pages/medicines.php`  |
+| Suppliers               | `pages/suppliers.php`  |
+| Sales                   | `pages/sales.php`      |
 
 ## Contribution guidelines
 

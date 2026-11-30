@@ -1,4 +1,4 @@
--- Pharmacy Management System schema
+-- Gamotika pharmacy management system schema
 -- Compatible with MySQL 8+ and recent MariaDB versions.
 -- This script creates the database if it does not already exist.
 

@@ -41,19 +41,6 @@ $rows = $pdo->query(
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<style>
-    .supplier-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
-    .form-field { display: flex; flex-direction: column; gap: 6px; }
-    .form-field label { font-size: 13px; font-weight: 700; color: #374151; }
-    .form-field input { padding: 10px 12px; border: 1px solid #cfd5dc; border-radius: 6px; font-size: 14px; }
-    .btn { padding: 10px 14px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; background: #fff; color: #222831; }
-    .btn-primary { background: #172554; border-color: #172554; color: #fff; }
-    .btn-danger { background: #fee2e2; border-color: #fecaca; color: #991b1b; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-    .notice-success { background: #dcfce7; color: #166534; }
-    .action-group { display: flex; gap: 6px; align-items: center; }
-</style>
-
 <section class="page-heading">
     <p class="eyebrow">MODULE 03</p>
     <h1>Suppliers</h1>
@@ -140,7 +127,7 @@ require __DIR__ . '/../includes/header.php';
                                 <div class="action-group">
                                     <a href="suppliers.php?edit=<?= e($row['supplier_id']) ?>" class="btn btn-sm">Edit</a>
 
-                                    <form action="../actions/suppliers.php" method="post" style="margin:0;">
+                                    <form action="../actions/suppliers.php" method="post" class="inline-form">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="supplier_id" value="<?= e($row['supplier_id']) ?>">
                                         <button type="submit" class="btn btn-danger btn-sm">Delete</button>

@@ -36,6 +36,5 @@ require __DIR__ . '/includes/header.php';
 <section class="panel">
     <h2>Project status</h2>
     <p>PHP is connected to the <strong>pharmacy_db</strong> database.</p>
-    <p class="muted">Use the navigation above to open each module. Placeholders lang to, palitan nyo nalang after..</p>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -149,7 +149,7 @@ require __DIR__ . '/../includes/header.php';
                     <td>₱<?= e(number_format((float)$row['inv_unprice'], 2)) ?></td>
                     <td><?= e($row['inv_qty']) ?></td>
                     <td>
-                        <form action="../includes/medicines.php" method="post" class="action-group" style="margin:0;">
+                        <form action="../includes/medicines.php" method="post" class="action-group">
                             <input type="hidden" name="action" value="stock">
                             <input type="hidden" name="inv_id" value="<?= e($row['inv_id']) ?>">
                             <input type="text" name="change" class="stock-input" placeholder="+10 / -5">
@@ -159,7 +159,7 @@ require __DIR__ . '/../includes/header.php';
                     <td>
                         <div class="action-group">
                             <a href="medicines.php?edit=<?= e($row['inv_id']) ?>" class="btn btn-sm">Edit</a>
-                            <form action="../includes/medicines.php" method="post" style="margin:0;"
+                            <form action="../includes/medicines.php" method="post" class="inline-form"
                                   onsubmit="return confirm('Delete this medicine?');">
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="inv_id" value="<?= e($row['inv_id']) ?>">

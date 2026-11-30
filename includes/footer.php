@@ -1,7 +1,7 @@
 </main>
 <footer class="footer">
-    <p>Pharmacy Management System · Group 6</p>
+    <p>Gamotika Admin Panel · Created by Group 6</p>
 </footer>
-<script src="assets/js/app.js"></script>
+<script src="<?= e($basePath ?? '') ?>assets/js/app.js"></script>
 </body>
 </html>

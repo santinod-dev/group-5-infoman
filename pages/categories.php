@@ -69,7 +69,7 @@ require __DIR__ . '/../includes/header.php';
                     <td><?= e($row['category_name']) ?></td>
                     <td>
                         <a href="categories.php?edit=<?= e($row['category_id']) ?>">Edit</a>
-                        <form action="../includes/categories.php" method="post" style="display:inline;"
+                        <form action="../includes/categories.php" method="post" class="inline-form"
                               onsubmit="return confirm('Delete this category?');">
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="category_id" value="<?= e($row['category_id']) ?>">
