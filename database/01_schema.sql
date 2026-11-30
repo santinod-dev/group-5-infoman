@@ -20,19 +20,21 @@ CREATE TABLE IF NOT EXISTS suppliers (
     CONSTRAINT uq_suppliers_name_contact UNIQUE (supplier_name, contact_number)
 ) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS medicines (
-    medicine_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    medicine_name VARCHAR(100) NOT NULL,
+CREATE TABLE IF NOT EXISTS inventory (
+    inv_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    inv_prodname VARCHAR(100) NOT NULL,
+    inv_dosage VARCHAR(20) NOT NULL,
+    inv_tag VARCHAR(20) NOT NULL UNIQUE,
+    inv_exp DATE NOT NULL,
+    inv_unprice DECIMAL(10,2) NOT NULL,
+    inv_qty INT NOT NULL DEFAULT 0,
     category_id INT UNSIGNED NOT NULL,
     supplier_id INT UNSIGNED NOT NULL,
-    batch_number VARCHAR(20) NOT NULL UNIQUE,
-    expiry_date DATE NOT NULL,
-    unit_price DECIMAL(10,2) NOT NULL,
-    stock_quantity INT NOT NULL DEFAULT 0,
-    CONSTRAINT chk_medicines_price CHECK (unit_price >= 0),
-    CONSTRAINT chk_medicines_stock CHECK (stock_quantity >= 0),
-    CONSTRAINT chk_medicines_batch_format CHECK (batch_number REGEXP '^[A-Z]{2}-[0-9]{4}$'),
-    CONSTRAINT fk_medicines_category FOREIGN KEY (category_id)
+    CONSTRAINT chk_inv_price CHECK (inv_unprice >= 0),
+    CONSTRAINT chk_inv_qty CHECK (inv_qty >=0),
+    CONSTRAINT chk_inv_exp CHECK (inv_exp BETWEEN 2026-12-1 AND 2031-12-31)
+    CONSTRAINT chk_inv_tag_format CHECK (inv_tag REGEXP '^[A-Z]{2}-[0-9]{4}$'),
+    CONSTRAINT fk_inv_category FOREIGN KEY (category_id)
         REFERENCES categories(category_id)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_medicines_supplier FOREIGN KEY (supplier_id)
@@ -44,7 +46,7 @@ CREATE TABLE IF NOT EXISTS medicines (
 -- The unit price is stored at the time of sale as a historical snapshot.
 CREATE TABLE IF NOT EXISTS sales (
     sale_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    medicine_id INT UNSIGNED NOT NULL,
+    inv_id INT UNSIGNED NOT NULL,
     quantity_sold INT NOT NULL,
     unit_price_at_sale DECIMAL(10,2) NOT NULL,
     sale_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
