@@ -4,12 +4,12 @@ require_once __DIR__ . '/../includes/bootstrap.php';
 $pageTitle = 'Medicines';
 $currentPage = 'medicines';
 $rows = $pdo->query(
-    'SELECT m.medicine_id, m.medicine_name, c.category_name, s.supplier_name,
-            m.batch_number, m.expiry_date, m.unit_price, m.stock_quantity
-     FROM medicines m
-     JOIN categories c ON c.category_id = m.category_id
-     JOIN suppliers s ON s.supplier_id = m.supplier_id
-     ORDER BY m.medicine_name'
+    'SELECT i.inv_code, i.inv_prodname, c.category_name, s.supplier_name,
+            i.inv_tag, i.inv_exp, i.inv_unprice, i.inv_qty
+     FROM inventory i
+     JOIN categories c ON c.category_id = i.category_id
+     JOIN suppliers s ON s.supplier_id = i.supplier_id
+     ORDER BY i.inv_prodname'
 )->fetchAll();
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -27,14 +27,14 @@ require __DIR__ . '/../includes/header.php';
             <thead><tr><th>ID</th><th>Medicine</th><th>Category</th><th>Supplier</th><th>Batch</th><th>Expiry</th><th>Price</th><th>Stock</th></tr></thead>
             <tbody><?php foreach ($rows as $row): ?>
                 <tr>
-                    <td><?= e($row['medicine_id']) ?></td>
-                    <td><?= e($row['medicine_name']) ?></td>
+                    <td><?= e($row['inv_code']) ?></td>
+                    <td><?= e($row['inv_prodname']) ?></td>
                     <td><?= e($row['category_name']) ?></td>
                     <td><?= e($row['supplier_name']) ?></td>
-                    <td><?= e($row['batch_number']) ?></td>
-                    <td><?= e($row['expiry_date']) ?></td>
-                    <td>₱<?= e(number_format((float)$row['unit_price'], 2)) ?></td>
-                    <td><?= e($row['stock_quantity']) ?></td>
+                    <td><?= e($row['inv_tag']) ?></td>
+                    <td><?= e($row['inv_exp']) ?></td>
+                    <td>₱<?= e(number_format((float)$row['inv_unprice'], 2)) ?></td>
+                    <td><?= e($row['inv_qty']) ?></td>
                 </tr>
             <?php endforeach; ?></tbody>
         </table></div>
