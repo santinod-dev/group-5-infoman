@@ -23,8 +23,7 @@ Confirm this document against the final SQL schema before submission.
 | Field | Type | Constraints | Description |
 |---|---|---|---|
 | inv_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique medicine identifier |
-| inv_prodname | VARCHAR(100) | NOT NULL | Medicine name |
-| inv_dosage | VARCHAR(20) | NOT NULL | Dosage of medication |
+| inv_prodname | VARCHAR(100) | NOT NULL | Medicine name and dosage |
 | inv_tag| VARCHAR(20) | UNIQUE, NOT NULL, CHECK | Unique batch in AA-9999 format |
 | inv_exp | DATE | NOT NULL | Expiration date |
 | inv_unprice | DECIMAL(10,2) | NOT NULL, CHECK >= 0 | Current unit price |
