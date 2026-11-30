@@ -4,12 +4,12 @@ require_once __DIR__ . '/../includes/bootstrap.php';
 $pageTitle = 'Medicines';
 $currentPage = 'medicines';
 $rows = $pdo->query(
-    'SELECT i.inv_code, i.inv_prodname, c.category_name, s.supplier_name,
+    'SELECT i.inv_id, i.inv_prodname, c.category_name, s.supplier_name,
             i.inv_tag, i.inv_exp, i.inv_unprice, i.inv_qty
      FROM inventory i
      JOIN categories c ON c.category_id = i.category_id
      JOIN suppliers s ON s.supplier_id = i.supplier_id
-     ORDER BY i.inv_prodname'
+     ORDER BY i.inv_id'
 )->fetchAll();
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -19,7 +19,7 @@ require __DIR__ . '/../includes/header.php';
     <p class="muted"> Implement medicine CRUD, search, and inventory validation in this module.</p>
 </section>
 <section class="panel">
-    <h2>Medicine inventory</h2>
+    <h2>Medicine Inventory</h2>
     <?php if (!$rows): ?>
         <p class="muted">No medicines found. Run the seed script or add medicine records.</p>
     <?php else: ?>
@@ -27,7 +27,7 @@ require __DIR__ . '/../includes/header.php';
             <thead><tr><th>ID</th><th>Medicine</th><th>Category</th><th>Supplier</th><th>Batch</th><th>Expiry</th><th>Price</th><th>Stock</th></tr></thead>
             <tbody><?php foreach ($rows as $row): ?>
                 <tr>
-                    <td><?= e($row['inv_code']) ?></td>
+                    <td><?= e($row['inv_id']) ?></td>
                     <td><?= e($row['inv_prodname']) ?></td>
                     <td><?= e($row['category_name']) ?></td>
                     <td><?= e($row['supplier_name']) ?></td>
