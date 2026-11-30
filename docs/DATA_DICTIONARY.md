@@ -13,10 +13,11 @@ Confirm this document against the final SQL schema before submission.
 
 | Field | Type | Constraints | Description |
 |---|---|---|---|
-| supplier_id | INT UNSIGNED | PK, AUTO_INCREMENT | Unique supplier identifier |
-| supplier_name | VARCHAR(100) | NOT NULL | Supplier name |
-| contact_number | VARCHAR(20) | NOT NULL | Supplier contact number |
-| (supplier_name, contact_number) | — | UNIQUE composite | Prevents an identical supplier/contact pair |
+| supplier_id | INT UNSIGNED | PK, AUTO_INCREMENT, NOT NULL | Unique supplier identifier |
+| supplier_name | VARCHAR(100) | NOT NULL | Official supplier or distributor name (1–100 characters, required) |
+| contact_number | VARCHAR(20) | NOT NULL | Supplier telephone or mobile number (7–20 valid phone characters, required) |
+| (supplier_name, contact_number) | — | UNIQUE composite (`uq_suppliers_name_contact`) | Prevents duplicate supplier records with the same name and contact number |
+
 
 ## inventory
 
