@@ -23,7 +23,6 @@ CREATE TABLE IF NOT EXISTS suppliers (
 CREATE TABLE IF NOT EXISTS inventory (
     inv_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     inv_prodname VARCHAR(100) NOT NULL,
-    inv_dosage VARCHAR(20) NOT NULL,
     inv_tag VARCHAR(20) NOT NULL UNIQUE,
     inv_exp DATE NOT NULL,
     inv_unprice DECIMAL(10,2) NOT NULL,
