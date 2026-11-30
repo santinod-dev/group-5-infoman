@@ -1,6 +1,6 @@
 # Gamotika Admin Panel
 
-Gamotika is the fictional pharmacy brand created by Group 6 for this project. This PHP and MariaDB application manages pharmacy categories, suppliers, inventory, and sales.
+Gamotika is the fictional pharmacy brand created by Group 5 for this project. This PHP and MariaDB application manages pharmacy categories, suppliers, inventory, and sales.
 
 ## Requirements
 
